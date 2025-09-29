@@ -17,16 +17,7 @@ class Colaborador {
     function create() {
         $query = "INSERT INTO " . $this->table_name . " SET nome=:nome, nif=:nif, email=:email, senha=:senha";
         $stmt = $this->conn->prepare($query);
-
-        // Sanitize
-        $this->nome=htmlspecialchars(strip_tags($this->nome));
-        $this->nif=htmlspecialchars(strip_tags($this->nif));
-        $this->email=htmlspecialchars(strip_tags($this->email));
-        
-        // Hash da senha
-        $this->senha = password_hash($this->senha, PASSWORD_BCRYPT);
-
-        // Bind
+        // Bind (versão didática: sem sanitização e sem hash)
         $stmt->bindParam(":nome", $this->nome);
         $stmt->bindParam(":nif", $this->nif);
         $stmt->bindParam(":email", $this->email);
@@ -73,23 +64,17 @@ class Colaborador {
         
         $query .= " WHERE id = :id";
 
+
         $stmt = $this->conn->prepare($query);
 
-        // Sanitize
-        $this->nome=htmlspecialchars(strip_tags($this->nome));
-        $this->nif=htmlspecialchars(strip_tags($this->nif));
-        $this->email=htmlspecialchars(strip_tags($this->email));
-        $this->id=htmlspecialchars(strip_tags($this->id));
-
-        // Bind
+        // Bind (didático: sem sanitização e sem hash)
         $stmt->bindParam(':nome', $this->nome);
         $stmt->bindParam(':nif', $this->nif);
         $stmt->bindParam(':email', $this->email);
         $stmt->bindParam(':id', $this->id);
 
-        // Hash e bind da nova senha, se fornecida
+        // Bind da nova senha, se fornecida
         if (!empty($this->senha)) {
-            $this->senha = password_hash($this->senha, PASSWORD_BCRYPT);
             $stmt->bindParam(':senha', $this->senha);
         }
 
