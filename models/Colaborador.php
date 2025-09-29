@@ -1,104 +1,42 @@
 <?php
-class Colaborador {
-    private $conn;
-    private $table_name = "colaboradores";
+// Placeholder didático: implemente as operações de CRUD aqui.
+// Os alunos devem recriar os métodos: __construct($db), create(), read(), readOne(), update(), delete().
 
+class Colaborador {
+    // Exemplo de atributos públicos que os alunos devem usar
     public $id;
     public $nome;
     public $nif;
     public $email;
     public $senha;
 
-    public function __construct($db) {
-        $this->conn = $db;
+    public function __construct($db = null) {
+        // Recebe a conexão PDO (implementar)
     }
 
-    // Criar colaborador
-    function create() {
-        $query = "INSERT INTO " . $this->table_name . " SET nome=:nome, nif=:nif, email=:email, senha=:senha";
-        $stmt = $this->conn->prepare($query);
-        // Bind (versão didática: sem sanitização e sem hash)
-        $stmt->bindParam(":nome", $this->nome);
-        $stmt->bindParam(":nif", $this->nif);
-        $stmt->bindParam(":email", $this->email);
-        $stmt->bindParam(":senha", $this->senha);
-
-        if($stmt->execute()) {
-            return true;
-        }
+    public function create() {
+        // Implementar inserção no banco
         return false;
     }
 
-    // Ler todos os colaboradores
-    function read() {
-        $query = "SELECT id, nome, nif, email FROM " . $this->table_name . " ORDER BY nome ASC";
-        $stmt = $this->conn->prepare($query);
-        $stmt->execute();
-        return $stmt;
+    public function read() {
+        // Implementar leitura de todos os registros
+        return [];
     }
 
-    // Ler um colaborador pelo ID
-    function readOne() {
-        $query = "SELECT nome, nif, email FROM " . $this->table_name . " WHERE id = ? LIMIT 0,1";
-        $stmt = $this->conn->prepare($query);
-        $stmt->bindParam(1, $this->id);
-        $stmt->execute();
-
-        $row = $stmt->fetch(PDO::FETCH_ASSOC);
-
-        if($row) {
-            $this->nome = $row['nome'];
-            $this->nif = $row['nif'];
-            $this->email = $row['email'];
-        }
+    public function readOne() {
+        // Implementar leitura de um registro por id
     }
 
-    // Atualizar colaborador
-    function update() {
-        $query = "UPDATE " . $this->table_name . " SET nome = :nome, nif = :nif, email = :email";
-        
-        // Adiciona a atualização da senha apenas se ela for fornecida
-        if (!empty($this->senha)) {
-            $query .= ", senha = :senha";
-        }
-        
-        $query .= " WHERE id = :id";
-
-
-        $stmt = $this->conn->prepare($query);
-
-        // Bind (didático: sem sanitização e sem hash)
-        $stmt->bindParam(':nome', $this->nome);
-        $stmt->bindParam(':nif', $this->nif);
-        $stmt->bindParam(':email', $this->email);
-        $stmt->bindParam(':id', $this->id);
-
-        // Bind da nova senha, se fornecida
-        if (!empty($this->senha)) {
-            $stmt->bindParam(':senha', $this->senha);
-        }
-
-        if($stmt->execute()) {
-            return true;
-        }
+    public function update() {
+        // Implementar atualização
         return false;
     }
 
-    // Deletar colaborador
-    function delete() {
-        $query = "DELETE FROM " . $this->table_name . " WHERE id = ?";
-        $stmt = $this->conn->prepare($query);
-
-        // Sanitize
-        $this->id=htmlspecialchars(strip_tags($this->id));
-
-        // Bind
-        $stmt->bindParam(1, $this->id);
-
-        if($stmt->execute()) {
-            return true;
-        }
+    public function delete() {
+        // Implementar remoção
         return false;
     }
 }
+
 ?>

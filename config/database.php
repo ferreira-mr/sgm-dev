@@ -1,20 +1,17 @@
 <?php
+// Placeholder de configuração de banco de dados para fins didáticos.
+// Os alunos devem inserir aqui a lógica para retornar uma conexão PDO.
+
 class Database {
-    private $host = "localhost";
-    private $db_name = "sgm_dev";
-    private $username = "root";
-    private $password = "";
-    public $conn;
+    // Ajuste os dados abaixo para seu ambiente local (se implementar):
+    public $host = 'localhost';
+    public $db_name = 'sgm_dev';
+    public $username = 'root';
+    public $password = '';
 
     public function getConnection() {
-        $this->conn = null;
-        try {
-            $this->conn = new PDO("mysql:host=" . $this->host . ";dbname=" . $this->db_name, $this->username, $this->password);
-            $this->conn->exec("set names utf8");
-        } catch(PDOException $exception) {
-            echo "Connection error: " . $exception->getMessage();
-        }
-        return $this->conn;
+        // Implementar: retornar uma conexão PDO configurada.
+        return null;
     }
 }
 ?>

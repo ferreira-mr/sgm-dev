@@ -1,38 +1,17 @@
-<?php
-// Página autônoma: lista de colaboradores (didática, sem validações)
-require_once __DIR__ . '/../../config/database.php';
-require_once __DIR__ . '/../../models/Colaborador.php';
-
-$database = new Database();
-$db = $database->getConnection();
-$colaborador = new Colaborador($db);
-$stmt = $colaborador->read();
-?>
-
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lista de Colaboradores</title>
+    <title>Lista de Colaboradores (estática)</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
 </head>
 <body>
     <div class="container mt-5">
-        <h2 class="mb-4">Lista de Colaboradores</h2>
+        <h2 class="mb-4">Lista de Colaboradores (versão estática)</h2>
 
-        <?php if (isset($_GET['status'])): ?>
-            <?php if ($_GET['status'] == 'success'): ?>
-                <div class="alert alert-success">Colaborador criado com sucesso!</div>
-            <?php elseif ($_GET['status'] == 'updated'): ?>
-                <div class="alert alert-success">Colaborador atualizado com sucesso!</div>
-            <?php elseif ($_GET['status'] == 'deleted'): ?>
-                <div class="alert alert-success">Colaborador deletado com sucesso!</div>
-            <?php elseif ($_GET['status'] == 'error'): ?>
-                <div class="alert alert-danger">Ocorreu um erro ao processar a sua requisição.</div>
-            <?php endif; ?>
-        <?php endif; ?>
+        <p>Esta versão foi simplificada para os alunos implementarem a lógica PHP. A tabela abaixo contém alguns registros de exemplo estáticos.</p>
 
         <a href="create.php" class="btn btn-primary mb-3">
             <i class="fas fa-plus"></i> Adicionar Colaborador
@@ -49,25 +28,39 @@ $stmt = $colaborador->read();
                 </tr>
             </thead>
             <tbody>
-                <?php while ($row = $stmt->fetch(PDO::FETCH_ASSOC)): ?>
                 <tr>
-                    <td><?php echo $row['id']; ?></td>
-                    <td><?php echo $row['nome']; ?></td>
-                    <td><?php echo $row['nif']; ?></td>
-                    <td><?php echo $row['email']; ?></td>
+                    <td>1</td>
+                    <td>Ana Silva</td>
+                    <td>123456789</td>
+                    <td>ana.silva@example.com</td>
                     <td>
-                        <a href="show.php?id=<?php echo $row['id']; ?>" class="btn btn-info btn-sm" title="Visualizar">
-                            <i class="fas fa-eye"></i>
-                        </a>
-                        <a href="edit.php?id=<?php echo $row['id']; ?>" class="btn btn-warning btn-sm" title="Editar">
-                            <i class="fas fa-edit"></i>
-                        </a>
-                        <a href="delete.php?id=<?php echo $row['id']; ?>" class="btn btn-danger btn-sm" onclick="return confirm('Tem certeza que deseja deletar este colaborador?');" title="Deletar">
-                            <i class="fas fa-trash"></i>
-                        </a>
+                        <a href="show.php" class="btn btn-info btn-sm" title="Visualizar"><i class="fas fa-eye"></i></a>
+                        <a href="edit.php" class="btn btn-warning btn-sm" title="Editar"><i class="fas fa-edit"></i></a>
+                        <a href="delete.php" class="btn btn-danger btn-sm" title="Deletar"><i class="fas fa-trash"></i></a>
                     </td>
                 </tr>
-                <?php endwhile; ?>
+                <tr>
+                    <td>2</td>
+                    <td>Bruno Costa</td>
+                    <td>987654321</td>
+                    <td>bruno.costa@example.com</td>
+                    <td>
+                        <a href="show.php" class="btn btn-info btn-sm"><i class="fas fa-eye"></i></a>
+                        <a href="edit.php" class="btn btn-warning btn-sm"><i class="fas fa-edit"></i></a>
+                        <a href="delete.php" class="btn btn-danger btn-sm"><i class="fas fa-trash"></i></a>
+                    </td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>Carla Lima</td>
+                    <td>111222333</td>
+                    <td>carla.lima@example.com</td>
+                    <td>
+                        <a href="show.php" class="btn btn-info btn-sm"><i class="fas fa-eye"></i></a>
+                        <a href="edit.php" class="btn btn-warning btn-sm"><i class="fas fa-edit"></i></a>
+                        <a href="delete.php" class="btn btn-danger btn-sm"><i class="fas fa-trash"></i></a>
+                    </td>
+                </tr>
             </tbody>
         </table>
     </div>
