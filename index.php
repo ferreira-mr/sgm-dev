@@ -1,20 +1,17 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SGM - Aula CRUD</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body>
-    <div class="container mt-5">
-        <h1>SGM CRUDs</h1>
-        <p>Esta é uma versão simplificada para fins didáticos. Clique no link abaixo para acessar a lista de colaboradores.</p>
+<?php
+$pageTitle = "";
+require_once __DIR__ . '/views/layouts/header.php';
+?>
 
-        <a href="views/colaboradores/index.php" class="btn btn-primary">Colaboradores</a>
-        <hr>
+<div class="min-vh-100 d-flex align-items-center justify-content-center">
+    <div class="text-center">
+        <h1 class="display-5 fw-bold mb-4">Bem-vindo ao Sistema de Gestão de Manutenção</h1>
+        <div class="col-lg-6 mx-auto">
+            <p class="lead mb-4">
+                Sistema para gerenciamento de Ordens de Serviços.
+            </p>
+        </div>
     </div>
+</div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>
+<?php require_once __DIR__ . '/views/layouts/footer.php'; ?>

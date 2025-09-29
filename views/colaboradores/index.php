@@ -1,15 +1,7 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lista de Colaboradores (estática)</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-</head>
-<body>
-    <div class="container mt-5">
-        <h2 class="mb-4">Lista de Colaboradores (versão estática)</h2>
+<?php
+$pageTitle = "Lista de Colaboradores";
+require_once __DIR__ . '/../layouts/header.php';
+?>
 
         <p>Esta versão foi simplificada para os alunos implementarem a lógica PHP. A tabela abaixo contém alguns registros de exemplo estáticos.</p>
 
@@ -63,8 +55,4 @@
                 </tr>
             </tbody>
         </table>
-    </div>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>
+<?php require_once __DIR__ . '/../layouts/footer.php'; ?>
