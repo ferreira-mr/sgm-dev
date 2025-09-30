@@ -34,12 +34,13 @@ require_once __DIR__ . '/../layouts/header.php';
             <div class="mb-3">
                 <label for="senha" class="form-label">Nova Senha</label>
                 <input type="password" class="form-control" id="senha" name="senha">
-                <small class="form-text text-muted">Deixe em branco para não alterar a senha.</small>
+                <small class="form-text">Deixe em branco para não alterar a senha.</small>
             </div>
 
-            <button type="submit" class="btn btn-success">Atualizar</button>
-            <a href="index.php" class="btn btn-secondary">Cancelar</a>
-        </form>
+            <div class="button-group">
+                <button type="submit" class="btn btn-success">Atualizar</button>
+                <a href="index.php" class="btn btn-secondary">Cancelar</a>
+            </div>
         </form>
 
 <?php require_once __DIR__ . '/../layouts/footer.php'; ?>

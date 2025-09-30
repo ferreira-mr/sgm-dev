@@ -2,9 +2,6 @@
 $pageTitle = "Detalhes do Colaborador";
 require_once __DIR__ . '/../layouts/header.php';
 ?>
-
-        <p>Implemente a leitura do colaborador por ID (GET) nesta página. Exemplo estático abaixo:</p>
-
         <div class="card">
             <div class="card-body">
                 <h5 class="card-title">Ana Silva</h5>
