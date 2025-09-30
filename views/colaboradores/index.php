@@ -3,7 +3,9 @@ $pageTitle = "Lista de Colaboradores";
 require_once __DIR__ . '/../layouts/header.php';
 require_once __DIR__ . '/../../controllers/ColaboradorController.php';
 
-$colaboradores = listarColaboradores();
+$controller = new ColaboradorController($conexao);
+
+$colaboradores = $controller->listar();
 ?>
 
         <a href="create.php" class="btn btn-primary mb-3">

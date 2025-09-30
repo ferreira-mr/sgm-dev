@@ -3,6 +3,8 @@ $pageTitle = "Editar Colaborador";
 require_once __DIR__ . '/../layouts/header.php';
 require_once __DIR__ . '/../../controllers/ColaboradorController.php';
 
+$controller = new ColaboradorController($conexao);
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $id = $_POST['id'] ?? '';
     $nome = $_POST['nome'] ?? '';
@@ -10,7 +12,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $email = $_POST['email'] ?? '';
     $senha = $_POST['senha'] ?? '';
 
-    if (atualizarColaborador($id, $nome, $nif, $email, $senha)) {
+    if ($controller->atualizar($id, $nome, $nif, $email, $senha)) {
         header("Location: index.php");
         exit();
     } else {
@@ -19,7 +21,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $id = $_GET['id'] ?? '';
-$colaborador = buscarColaborador($id);
+$colaborador = $controller->buscar($id);
 
 if (!$colaborador) {
     header("Location: index.php");

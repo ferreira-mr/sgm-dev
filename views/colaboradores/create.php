@@ -9,7 +9,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $email = $_POST['email'] ?? '';
     $senha = $_POST['senha'] ?? '';
 
-    if (criarColaborador($nome, $nif, $email, $senha)) {
+    $controller = new ColaboradorController($conexao);
+    
+    if ($controller->criar($nome, $nif, $email, $senha)) {
         header("Location: index.php");
         exit();
     } else {

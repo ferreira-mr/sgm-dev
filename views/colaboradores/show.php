@@ -3,11 +3,13 @@ $pageTitle = "Detalhes do Colaborador";
 require_once __DIR__ . '/../layouts/header.php';
 require_once __DIR__ . '/../../controllers/ColaboradorController.php';
 
+$controller = new ColaboradorController($conexao);
+
 // Obtém o ID do colaborador da URL
 $id = $_GET['id'] ?? '';
 
 // Busca o colaborador no banco
-$colaborador = buscarColaborador($id);
+$colaborador = $controller->buscar($id);
 
 // Se não encontrar o colaborador, redireciona para a lista
 if (!$colaborador) {
