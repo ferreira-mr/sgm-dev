@@ -1,14 +1,25 @@
 <?php
 $pageTitle = "Confirmar Exclusão de Colaborador";
 require_once __DIR__ . '/../layouts/header.php';
+require_once __DIR__ . '/../../controllers/ColaboradorController.php';
 
-// Aqui você irá buscar os dados do colaborador pelo ID
-$colaborador = [
-    'id' => 1,
-    'nome' => 'Ana Silva',
-    'nif' => '123456789',
-    'email' => 'ana.silva@example.com'
-];
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $id = $_POST['id'] ?? '';
+    if (deletarColaborador($id)) {
+        header("Location: index.php");
+        exit();
+    } else {
+        $erro = "Erro ao excluir colaborador.";
+    }
+}
+
+$id = $_GET['id'] ?? '';
+$colaborador = buscarColaborador($id);
+
+if (!$colaborador) {
+    header("Location: index.php");
+    exit();
+}
 ?>
 
 <div class="card">

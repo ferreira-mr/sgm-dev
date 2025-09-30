@@ -1,16 +1,30 @@
 <?php
 $pageTitle = "Editar Colaborador";
 require_once __DIR__ . '/../layouts/header.php';
-?>
+require_once __DIR__ . '/../../controllers/ColaboradorController.php';
 
-        <?php
-        // Aqui virá a lógica de carregamento do colaborador
-        $colaborador = [
-            'id' => 1,
-            'nome' => 'Ana Silva',
-            'nif' => '123456789',
-            'email' => 'ana.silva@example.com'
-        ];
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $id = $_POST['id'] ?? '';
+    $nome = $_POST['nome'] ?? '';
+    $nif = $_POST['nif'] ?? '';
+    $email = $_POST['email'] ?? '';
+    $senha = $_POST['senha'] ?? '';
+
+    if (atualizarColaborador($id, $nome, $nif, $email, $senha)) {
+        header("Location: index.php");
+        exit();
+    } else {
+        $erro = "Erro ao atualizar colaborador.";
+    }
+}
+
+$id = $_GET['id'] ?? '';
+$colaborador = buscarColaborador($id);
+
+if (!$colaborador) {
+    header("Location: index.php");
+    exit();
+}
         ?>
 
         <form action="edit.php" method="POST">

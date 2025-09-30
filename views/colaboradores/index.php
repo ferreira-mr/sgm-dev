@@ -1,28 +1,9 @@
 <?php
 $pageTitle = "Lista de Colaboradores";
 require_once __DIR__ . '/../layouts/header.php';
+require_once __DIR__ . '/../../controllers/ColaboradorController.php';
 
-// Array de colaboradores para exemplo
-$colaboradores = [
-    [
-        'id' => 1,
-        'nome' => 'Ana Silva',
-        'nif' => '123456789',
-        'email' => 'ana.silva@example.com'
-    ],
-    [
-        'id' => 2,
-        'nome' => 'Bruno Costa',
-        'nif' => '987654321',
-        'email' => 'bruno.costa@example.com'
-    ],
-    [
-        'id' => 3,
-        'nome' => 'Carla Lima',
-        'nif' => '111222333',
-        'email' => 'carla.lima@example.com'
-    ]
-];
+$colaboradores = listarColaboradores();
 ?>
 
         <a href="create.php" class="btn btn-primary mb-3">

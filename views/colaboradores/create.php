@@ -1,6 +1,21 @@
 <?php
 $pageTitle = "Adicionar Novo Colaborador";
 require_once __DIR__ . '/../layouts/header.php';
+require_once __DIR__ . '/../../controllers/ColaboradorController.php';
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $nome = $_POST['nome'] ?? '';
+    $nif = $_POST['nif'] ?? '';
+    $email = $_POST['email'] ?? '';
+    $senha = $_POST['senha'] ?? '';
+
+    if (criarColaborador($nome, $nif, $email, $senha)) {
+        header("Location: index.php");
+        exit();
+    } else {
+        $erro = "Erro ao criar colaborador.";
+    }
+}
 ?>
         <form action="create.php" method="POST">
             <div class="mb-3">
